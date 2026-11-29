@@ -1,0 +1,28 @@
+[Unit]
+Description=Kimi K3.1 Pro EXL3 TP9 native Flare production
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=flare
+Group=flare
+WorkingDirectory=/opt/kimi-k31-pro-serve
+# Set CUDA_VISIBLE_DEVICES to map your physical GPU order to logical ranks 0..8
+# (reference rig physical order: 1,2,3,4,5,6,7,8,0; see docs/HOST-TOPOLOGY.md).
+Environment=CUDA_VISIBLE_DEVICES=1,2,3,4,5,6,7,8,0
+Environment=K31_PACKAGE=/data/flare-k31/packages/models/Kimi-K3.1-Pro-EXL3-2bit/gb202-tp9-REPLACE_ME
+# Uncomment on non-Ryzen-9-7950X CPUs to disable CCD0 rank-thread pinning:
+# Environment=FLARE_DISABLE_CCD_PIN=1
+ExecStart=/usr/bin/bash /opt/kimi-k31-pro-serve/scripts/serve.sh
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=240
+Restart=on-failure
+RestartSec=30
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

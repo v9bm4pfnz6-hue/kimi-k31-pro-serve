@@ -1,0 +1,27 @@
+# Runtime Flare configuration for Kimi K3.1 Pro TP9/DCP9/PCP9 (flare run).
+# Matches the active production flare-tp9.toml on gb202-tp9-202611290705;
+# adjust [paths] to match your local NVMe/storage layout.
+
+[server]
+host = "127.0.0.1"
+port = 8090
+
+[memory]
+reserve = "384M"
+
+[preparation]
+compile_workers = 9
+autotune_effort = "default"
+
+[paths]
+hub_cache = "/data/flare-k31/hub"
+kernel_cache = "/data/flare-k31/kernels"
+package_cache = "/data/flare-k31/packages"
+export_staging = "/data/flare-k31/staging"
+prefix_cache = "/data/flare-k31/prefix-kda-input-dflash2-det-v13"
+cuda = "/usr/local/cuda-13.4"
+
+[prefix_cache]
+message_checkpoints = "coalesced"
+memory = "128G"
+disk_limit = "160G"

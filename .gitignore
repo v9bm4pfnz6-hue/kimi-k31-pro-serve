@@ -1,0 +1,24 @@
+# Local signing credentials and trust stores (NEVER commit)
+*.pem
+*.key
+development-publisher.json
+trust.toml
+trust.toml.lock
+
+# Weights, packages, caches, and build outputs
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.so
+src/
+packages/
+staging/
+kernels/
+hub/
+prefix-cache/
+logs/
+.venv/
+__pycache__/
+*.pyc
+.env

@@ -1,0 +1,82 @@
+{
+  "release": {
+    "package_id": "gb202-tp9-202611290705",
+    "date": "2026-11-29",
+    "summary": "Unlooped 93-layer Kimi K3.1 Pro EXL3-2bit native Flare TP9/DCP9/PCP9 + kda-input pure-BF16 + DFlash2 (k=5, --mtp-only, MXFP8 body) + EXL3 roofline prefill hybrid + deterministic DSA indexer/top-k + pure-BF16 MoonViT",
+    "supersedes": [
+      "gb202-tp9-202611240125",
+      "gb202-tp9-202611230621",
+      "gb202-tp9-202611220106"
+    ],
+    "package_published": false,
+    "package_size_gib": 755,
+    "package_reason": "Contains packed model weights and host-compiled SM120 CUDA graphs signed with a local development key; reproduce from public Hugging Face checkpoints and pinned sources below."
+  },
+  "sources": {
+    "flare_recipe": {
+      "repository": "https://github.com/v9bm4pfnz6-hue/flare",
+      "branch": "k31exl3-tp9-serving-202611290705",
+      "commit": "4e4fcfe6fcb6d82dfc65e0099ef7b7eb3daf4c1b",
+      "role": "Ignition Python model preparation, TP9/DCP9/PCP9 Kimi K3.1 recipe, canonical tie-breaking candidate_share/distributed_topk, and package export"
+    },
+    "flare_cli": {
+      "repository": "https://github.com/v9bm4pfnz6-hue/flare",
+      "branch": "k31exl3-tp9-serving-cli-20261129",
+      "commit": "489e7970cda84a972daa49bd20eb8d95c196ed02",
+      "role": "Native Rust flare serving binary, Helios CUDA-graph runtime/scheduler/PEX88096 mcast support, and Heliopause Python extension",
+      "reference_binary_sha256": "4b5c9507dbffa9a7cce4a6a58bea703e369c291709825a42a9869db899e94655"
+    },
+    "flashinfer": {
+      "repository": "https://github.com/v9bm4pfnz6-hue/flashinfer",
+      "branch": "k31exl3-tp9-serving-202611290705",
+      "commit": "13a696957aa77624dcbf91269df18784c9fbb9f2",
+      "role": "b12x SM120 kernels: EXL3 roofline prefill hybrid, W4A16/Trellis decode, bf16_gemv v17, DualBf16TCGemv, PEX88096 mcast & BAR1 P2P collectives, deterministic DSA indexer"
+    }
+  },
+  "checkpoints": {
+    "target": {
+      "huggingface_repo": "local-inference-lab/Kimi-K3.1-Pro-EXL3-2bit",
+      "source_model": "moonshotai/Kimi-K3.1-Pro",
+      "source_revision": "6d0a0202956796543364d666ab19c6ad1a494ee1",
+      "encoder_identity_sha256": "0233cbd7d45c3ca7b7f02f944bbb38270b3b5c79abe540575e6c50ac1b805d94"
+    },
+    "draft": {
+      "huggingface_repo": "RadixArk/Kimi-K3.1-Dflash2-Preview",
+      "revision": "ea257b38a8ee755b65287bb8ccd0938b519ce26b"
+    }
+  },
+  "reference_toolchain": {
+    "os": "Ubuntu Linux 6.8.0-151-generic x86_64",
+    "nvidia_driver": "595.99.02 (Open Kernel Module)",
+    "cuda_toolkit": "13.4 (V13.4.59)",
+    "python": "3.12.3",
+    "pytorch": "2.14.1+cu132",
+    "triton": "3.8.0",
+    "rust": "1.96.0",
+    "pcie_relaxed_ordering": 0
+  },
+  "serving_contract": {
+    "architecture": "sm_120",
+    "tensor_parallel": 9,
+    "decode_context_parallel": 9,
+    "prefill_context_parallel": 9,
+    "max_model_len": 1048576,
+    "max_concurrency": 4,
+    "image_concurrency": 4,
+    "prefill_chunk_size": 4608,
+    "prefill_graph_capacities": [128, 256, 512, 1024, 2048, 2560, 3072, 3584, 4096, 4608],
+    "speculative_method": "dflash2",
+    "mtp_draft_tokens": 5,
+    "mtp_only": true,
+    "mtp_adaptive_verification_alpha": 1.0,
+    "online_mxfp8_scope": "kda-input",
+    "draft_body_quantization": "mxfp8",
+    "prefill_reduction": "bf16-direct",
+    "prefill_gather": "ring",
+    "vision_layout": "attention-reduction",
+    "kv_pool_pages": 1450,
+    "kv_page_tokens": 1152,
+    "kv_pool_tokens": 1670400,
+    "graphs_per_rank": 54
+  }
+}
